@@ -51,13 +51,13 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   name: {
     fontSize: 18,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   roleBadge: {
     backgroundColor: '#F9FAFB',
@@ -69,13 +69,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   phoneNumber: {
     fontSize: 14,
     fontWeight: '400',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
 });
 

@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
   messageText: {
     fontSize: 14,
     lineHeight: 17,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   messageTextUser: {
     color: '#FFFFFF',
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 14,
     color: colors.textMuted,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   actionIcon: {
     width: 36,

@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     textAlign: 'center',
   },
   qrContainer: {
@@ -71,13 +71,13 @@ const styles = StyleSheet.create({
   qrPlaceholderText: {
     fontSize: 12,
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     marginBottom: 4,
   },
   qrValueText: {
     fontSize: 10,
     color: '#98A2B3',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     textAlign: 'center',
   },
   buttonsContainer: {
@@ -96,13 +96,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   tagline: {
     fontSize: 12,
     fontWeight: '400',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     textAlign: 'center',
   },
 });

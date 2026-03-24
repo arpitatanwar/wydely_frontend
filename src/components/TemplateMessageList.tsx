@@ -1,25 +1,30 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image } from 'react-native';
 import colors from '../theme/colors';
-import { TemplateOption } from '../services/api';
+import {
+  WhatsAppTemplate,
+  getTemplateBodyText,
+  templateHasMediaHeader,
+  templateHasButtons,
+} from '../utils/types';
 import LoadingScreen from './LoadingScreen';
 import templateImage from '../../assets/images/template_img.png';
 import defaultTemplateImage from '../../assets/images/template_image_default.png';
 
-type StatusTab = 'explore' | 'all' | 'draft' | 'pending' | 'approved' | 'actionRequired';
+type StatusTab = 'all' | 'explore' | 'draft' | 'pending' | 'approved' | 'actionRequired';
 type FilterChip = 'trending' | 'general' | 'topRated' | 'ecommerce' | 'education' | 'banking';
 
 interface TemplateMessageListProps {
   loading: boolean;
   error: string | null;
-  templates: TemplateOption[];
-  filteredTemplates: TemplateOption[];
+  templates: WhatsAppTemplate[];
+  filteredTemplates: WhatsAppTemplate[];
   activeStatusTab: StatusTab;
   setActiveStatusTab: (tab: StatusTab) => void;
   activeFilter: FilterChip | null;
   setActiveFilter: (filter: FilterChip | null) => void;
   searchQuery: string;
-  onPreviewTemplate: (template: TemplateOption) => void;
+  onPreviewTemplate: (template: WhatsAppTemplate) => void;
   statusTabs: { id: StatusTab; label: string }[];
   filterChips: { id: FilterChip; label: string }[];
   fetchTemplates: () => void;
@@ -44,13 +49,10 @@ const TemplateMessageList: React.FC<TemplateMessageListProps> = ({
     return <LoadingScreen message="Loading templates..." error={null} onRetry={undefined} />;
   }
 
-  if (error && templates.length === 0) {
+  if (error || templates.length === 0) {
     return (
       <View style={styles.errorContainer}>
-        <Text style={styles.errorText}>{error}</Text>
-        <TouchableOpacity style={styles.retryButton} onPress={fetchTemplates}>
-          <Text style={styles.retryButtonText}>Retry</Text>
-        </TouchableOpacity>
+        <Text style={styles.errorText}>No templates found</Text>
       </View>
     );
   }
@@ -110,44 +112,46 @@ const TemplateMessageList: React.FC<TemplateMessageListProps> = ({
           <View style={styles.templateGrid}>
             {filteredTemplates.map((template) => (
               <View key={template.id} style={styles.templateCard}>
-                <Text style={styles.templateCardTitle}>{template.title}</Text>
+                <View style={styles.templateCardContentWrapper}>
+                  <Text style={styles.templateCardTitle}>{template.name}</Text>
 
-                {/* Image placeholder - replace with actual image when available */}
-                {template.content.image ? (
-                  <View style={styles.templateImageContainer}>
-                    <Image source={templateImage} style={styles.templateImagePlaceholder} />
-                  </View>
-                ) : (
-                  <View style={styles.templateImageContainer}>
-                    <Image source={defaultTemplateImage} style={styles.templateImagePlaceholder} />
-                  </View>
-                )}
+                  {/* Image placeholder when template has media header */}
+                  {templateHasMediaHeader(template) ? (
+                    <View style={styles.templateImageContainer}>
+                      <Image source={templateImage} style={styles.templateImagePlaceholder} />
+                    </View>
+                  ) : (
+                    <View style={styles.templateImageContainer}>
+                      <Image source={defaultTemplateImage} style={styles.templateImagePlaceholder} />
+                    </View>
+                  )}
 
-                {/* Badges */}
-                <View style={styles.templateBadges}>
-                  {template.content.text && (
-                    <View style={[styles.badge, styles.badgeText]}>
-                      <Text style={styles.badgeTextLabel}>Text</Text>
-                    </View>
-                  )}
-                  {template.content.image && (
-                    <View style={[styles.badge, styles.badgeImage]}>
-                      <Text style={styles.badgeImageLabel}>Image</Text>
-                    </View>
-                  )}
-                  {template.content.button && (
-                    <View style={[styles.badge, styles.badgeButton]}>
-                      <Text style={styles.badgeButtonLabel}>Button</Text>
-                    </View>
-                  )}
+                  {/* Badges: content type only (Text / Image / Button). Category & status are for backend/tabs only. */}
+                  <View style={styles.templateBadges}>
+                    {getTemplateBodyText(template) ? (
+                      <View style={[styles.badge, styles.badgeText]}>
+                        <Text style={styles.badgeTextLabel}>Text</Text>
+                      </View>
+                    ) : null}
+                    {templateHasMediaHeader(template) && (
+                      <View style={[styles.badge, styles.badgeImage]}>
+                        <Text style={styles.badgeImageLabel}>Image</Text>
+                      </View>
+                    )}
+                    {templateHasButtons(template) && (
+                      <View style={[styles.badge, styles.badgeButton]}>
+                        <Text style={styles.badgeButtonLabel}>Button</Text>
+                      </View>
+                    )}
+                  </View>
+
+                  {/* Template Content (body text) */}
+                  <Text style={styles.templateCardContent} numberOfLines={4}>
+                    {getTemplateBodyText(template)}
+                  </Text>
                 </View>
 
-                {/* Template Content */}
-                <Text style={styles.templateCardContent} numberOfLines={4}>
-                  {template.message}
-                </Text>
-
-                {/* Action Buttons */}
+                {/* Action Buttons - always at bottom */}
                 <View style={styles.templateCardActions}>
                   <TouchableOpacity
                     style={styles.previewButton}
@@ -155,8 +159,18 @@ const TemplateMessageList: React.FC<TemplateMessageListProps> = ({
                   >
                     <Text style={styles.previewButtonText}>Preview</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity style={styles.selectButton}>
-                    <Text style={styles.selectButtonText}>Select</Text>
+                  <TouchableOpacity
+                    style={[styles.selectButton, template.status === 'PENDING' && styles.selectButtonDisabled]}
+                    disabled={template.status === 'PENDING'}
+                  >
+                    <Text
+                      style={[
+                        styles.selectButtonText,
+                        template.status === 'PENDING' && styles.selectButtonTextDisabled,
+                      ]}
+                    >
+                      Select
+                    </Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -194,7 +208,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   statusTabTextActive: {
     fontWeight: '600',
@@ -227,7 +241,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '500',
     color: '#475467',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   filterChipTextActive: {
     fontWeight: '600',
@@ -246,6 +260,7 @@ const styles = StyleSheet.create({
   },
   templateCard: {
     width: 277,
+    minHeight: 380,
     backgroundColor: colors.bg,
     borderRadius: 20,
     borderWidth: 1,
@@ -253,11 +268,15 @@ const styles = StyleSheet.create({
     padding: 24,
     gap: 20,
   },
+  templateCardContentWrapper: {
+    flex: 1,
+    gap: 20,
+  },
   templateCardTitle: {
     fontSize: 16,
     fontWeight: '600',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   templateImageContainer: {
     width: '100%',
@@ -293,7 +312,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
     color: '#00932C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   badgeImage: {
     backgroundColor: '#FFEFF8',
@@ -304,7 +323,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
     color: '#CA388B',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   badgeButton: {
     backgroundColor: '#E5EFFF',
@@ -315,14 +334,14 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
     color: '#3E88FF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   templateCardContent: {
     fontSize: 12,
     fontWeight: '400',
     color: '#344054',
     lineHeight: 16,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   templateCardActions: {
     flexDirection: 'row',
@@ -341,7 +360,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: '#344054',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   selectButton: {
     flex: 1,
@@ -351,11 +370,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  selectButtonDisabled: {
+    backgroundColor: '#D0D5DD',
+  },
   selectButtonText: {
     fontSize: 12,
     fontWeight: '500',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
+  },
+  selectButtonTextDisabled: {
+    color: '#98A2B3',
   },
   emptyState: {
     flex: 1,

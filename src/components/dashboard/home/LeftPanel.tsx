@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, ImageSourcePropType } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useProject } from '../../../context/ProjectContext';
 import UpgradeProCard from './UpgradeProCard';
 
@@ -88,9 +89,14 @@ const LeftPanel: React.FC<LeftPanelProps> = ({
     <View style={styles.container}>
       {/* Company Welcome Section */}
       <View style={styles.companySection}>
-        <View style={styles.companyAvatar}>
+        <LinearGradient
+          colors={['#27AE60', '#155A03']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.companyAvatar}
+        >
           <Text style={styles.companyInitial}>{companyInitial}</Text>
-        </View>
+        </LinearGradient>
         <Text style={styles.welcomeText}>Welcome,</Text>
         <Text style={styles.companyName} numberOfLines={2}>
           {displayCompanyName}
@@ -139,14 +145,14 @@ const styles = StyleSheet.create({
     borderRightColor: '#EAECF0',
   },
   companySection: {
-    alignItems: 'center',
+    alignItems: 'flex-start',
     paddingVertical: 16,
+    paddingHorizontal: 16,
   },
   companyAvatar: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#155A03',
+    width: 98,
+    height: 98,
+    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
@@ -155,21 +161,22 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: '600',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   welcomeText: {
-    fontSize: 14,
-    fontWeight: '400',
-    color: '#667085',
+    fontSize: 22,
+    fontWeight: '300',
+    color: '#1C1D21',
     marginBottom: 4,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
+    letterSpacing: 0.4,
   },
   companyName: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#0C111D',
-    textAlign: 'center',
-    fontFamily: 'Albert Sans',
+    fontSize: 32,
+    fontWeight: '700',
+    color: '#1C1D21',
+    textAlign: 'left',
+    fontFamily: '"Albert Sans"',
   },
   statusCardsContainer: {
     gap: 12,
@@ -223,7 +230,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     textTransform: 'uppercase',
     lineHeight: 16,
   },
@@ -247,14 +254,14 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 11,
     fontWeight: '600',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     textTransform: 'uppercase',
   },
   statusValue: {
     fontSize: 24,
     fontWeight: '700',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     marginTop: 4,
   },
   upgradeCardContainer: {

@@ -18,9 +18,9 @@ const ReferEarnCard: React.FC<ReferEarnCardProps> = ({
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
-    if (Platform.OS === 'web' && navigator.clipboard) {
-      navigator.clipboard.writeText(referralLink);
-    }
+    // if (Platform.OS === 'web' && navigator.clipboard) {
+    //   navigator.clipboard.writeText(referralLink);
+    // }
     setCopied(true);
     onCopyLink?.(referralLink);
     setTimeout(() => setCopied(false), 2000);
@@ -87,13 +87,13 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   description: {
     fontSize: 14,
     fontWeight: '400',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   detailsContainer: {
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '400',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   linkContainer: {
@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '400',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   copyButton: {
     backgroundColor: '#D1FAE5',
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: '#10B981',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
 });
 

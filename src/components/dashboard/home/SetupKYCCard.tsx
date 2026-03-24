@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   statusBadge: {
     backgroundColor: '#FEF3C7',
@@ -99,14 +99,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: '#F59E0B',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   title: {
     fontSize: 16,
     fontWeight: '600',
     color: '#0C111D',
     marginBottom: 16,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 24,
   },
   button: {
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   requirementsContainer: {
     gap: 12,
@@ -133,14 +133,14 @@ const styles = StyleSheet.create({
   bullet: {
     fontSize: 16,
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   requirementText: {
     flex: 1,
     fontSize: 14,
     fontWeight: '400',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   decorativeCircle: {

@@ -376,7 +376,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   scrollView: {
@@ -405,7 +405,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 32,
   },
   badge: {
@@ -420,7 +420,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 16,
   },
   section: {
@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 34,
     marginBottom: 32,
   },
@@ -450,7 +450,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#344054',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   required: {
     color: '#FF0004',
@@ -463,7 +463,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 14,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#0C111D',
     height: 44,
   },
@@ -480,7 +480,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#344054',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   infoIcon: {
     width: 16,
@@ -542,7 +542,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#475467',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   radioOptionTextSelected: {
     color: '#0C111D',
@@ -561,12 +561,12 @@ const styles = StyleSheet.create({
   },
   dropdownPlaceholder: {
     fontSize: 14,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#98A2B3',
   },
   templateName: {
     fontSize: 14,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#0C111D',
   },
   dropdownIcon: {
@@ -590,7 +590,7 @@ const styles = StyleSheet.create({
   },
   dropdownItemText: {
     fontSize: 14,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#344054',
   },
   dropdownItemTextSelected: {
@@ -603,7 +603,7 @@ const styles = StyleSheet.create({
   },
   dropdownEmptyText: {
     fontSize: 12,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#98A2B3',
   },
   previewBox: {
@@ -618,7 +618,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   actionButtons: {
@@ -644,7 +644,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#344054',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   previewButton: {
     backgroundColor: '#155A03',
@@ -660,7 +660,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
 });
 

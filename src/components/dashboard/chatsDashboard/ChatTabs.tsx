@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   tabTextActive: {
     color: '#155A03',
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 12,
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   countTextActive: {
     color: '#FFFFFF',

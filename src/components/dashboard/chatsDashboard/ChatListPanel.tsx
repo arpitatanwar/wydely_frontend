@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
     fontFamily: Platform.select({
       ios: 'System',
       android: 'sans-serif-medium',
-      default: 'Albert Sans',
+      default: '"Albert Sans"',
     }),
     fontWeight: '600',
     fontSize: 16,
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     fontFamily: Platform.select({
       ios: 'System',
       android: 'sans-serif-medium',
-      default: 'Albert Sans',
+      default: '"Albert Sans"',
     }),
     fontWeight: '600',
     fontSize: 14,
@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
     fontFamily: Platform.select({
       ios: 'System',
       android: 'sans-serif',
-      default: 'Albert Sans',
+      default: '"Albert Sans"',
     }),
     fontWeight: '400',
     fontSize: 12,
@@ -304,7 +304,7 @@ const styles = StyleSheet.create({
     fontFamily: Platform.select({
       ios: 'System',
       android: 'sans-serif',
-      default: 'Albert Sans',
+      default: '"Albert Sans"',
     }),
     fontWeight: '400',
     fontSize: 12,
@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
     fontFamily: Platform.select({
       ios: 'System',
       android: 'sans-serif',
-      default: 'Albert Sans',
+      default: '"Albert Sans"',
     }),
     fontWeight: '400',
     fontSize: 10,

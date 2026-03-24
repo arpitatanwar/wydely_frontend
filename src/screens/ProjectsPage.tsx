@@ -93,7 +93,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onView }) => {
     <>
       <View style={styles.cardHeader}>
         <View style={styles.phoneBadge}>
-          <Text style={styles.phoneBadgeText}>{project.wabaPhoneNumber}</Text>
+          <Text style={styles.phoneBadgeText}>
+            {isVerified ? project.wabaPhoneNumber : 'XXXXXXXXXX'}
+          </Text>
         </View>
         <View style={styles.statusContainer}>
           {isVerified ? <VerifiedIcon /> : <PendingIcon />}

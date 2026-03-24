@@ -1,23 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  TextInput,
-  Image,
-  Modal,
-  Linking,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Image, Modal } from 'react-native';
 import colors from '../theme/colors';
-import { apiService, TemplateOption } from '../services/api';
+import { apiService } from '../services/api';
+import { WhatsAppTemplate } from '../utils/types';
+import { whatsAppTemplateToPreviewProps } from '../utils/templatePreview';
 import { useApiCall } from '../hooks/useApiCall';
 import SearchIconHeader from './icons/SearchIconHeader';
 import SunIconHeader from './icons/SunIconHeader';
 import CloseIcon from './icons/CloseIcon';
-import ExternalLinkIcon from './icons/ExternalLinkIcon';
 import CreateTemplateSidePanel from './CreateTemplateSidePanel';
 import TemplateMessageList from './TemplateMessageList';
+import OptinManagement from './OptinManagement';
+import LiveChatSettings from './LiveChatSettings';
+import CampaignSettings from './CampaignSettings';
+import AgentsPage from './AgentsPage';
+import AddAgentSidePanel from './AddAgentSidePanel';
+import { TemplatePreviewBubble } from './TemplatePreviewBubble';
 import nav_item_7 from '../../assets/images/nav_item_7.png';
 
 type StatusTab = 'explore' | 'all' | 'draft' | 'pending' | 'approved' | 'actionRequired';
@@ -37,17 +35,18 @@ const ManagePage: React.FC = () => {
   const [activeStatusTab, setActiveStatusTab] = useState<StatusTab>('explore');
   const [activeFilter, setActiveFilter] = useState<FilterChip | null>('trending');
   const [searchQuery, setSearchQuery] = useState('');
-  const [templates, setTemplates] = useState<TemplateOption[]>([]);
-  const [previewTemplate, setPreviewTemplate] = useState<TemplateOption | null>(null);
+  const [templates, setTemplates] = useState<WhatsAppTemplate[]>([]);
+  const [previewTemplate, setPreviewTemplate] = useState<WhatsAppTemplate | null>(null);
   const [isPreviewModalVisible, setIsPreviewModalVisible] = useState(false);
   const [isCreateTemplatePanelOpen, setIsCreateTemplatePanelOpen] = useState(false);
+  const [isAddAgentPanelOpen, setIsAddAgentPanelOpen] = useState(false);
 
   const fetchTemplatesAPI = useApiCall(() => apiService.getAllTemplates(), {
     showErrorToast: true,
     errorMessage: 'Failed to load templates',
     onSuccess: (data) => {
-      if (data) {
-        setTemplates(data);
+      if (data?.data) {
+        setTemplates(data.data);
       }
     },
   });
@@ -63,22 +62,36 @@ const ManagePage: React.FC = () => {
   }, [activeSidebarNav]);
 
   const filteredTemplates = React.useMemo(() => {
-    let filtered = templates;
+    const bodyText = (t: WhatsAppTemplate) =>
+      t.components?.find((c) => c.type === 'BODY')?.text ?? '';
 
-    // Filter by search query
+    // Filter by status tab (API status: APPROVED, PENDING, REJECTED, etc.)
+    let filtered = templates;
+    if (activeStatusTab === 'all') {
+      // All: no status filter
+    } else if (activeStatusTab === 'approved') {
+      filtered = filtered.filter((t) => t.status === 'APPROVED');
+    } else if (activeStatusTab === 'pending') {
+      filtered = filtered.filter((t) => t.status === 'PENDING');
+    } else if (activeStatusTab === 'draft') {
+      filtered = filtered.filter((t) => t.status === 'DRAFT');
+    } else if (activeStatusTab === 'actionRequired') {
+      filtered = filtered.filter((t) => t.status === 'REJECTED' || t.status === 'DISABLED');
+    } else if (activeStatusTab === 'explore') {
+      // Explore: show all (or could show featured later)
+    }
+
+    // Filter by search query (name and body text only; category is not for display)
     if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
       filtered = filtered.filter(
         (template) =>
-          template.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          template.message.toLowerCase().includes(searchQuery.toLowerCase())
+          template.name.toLowerCase().includes(q) || bodyText(template).toLowerCase().includes(q)
       );
     }
 
-    // Filter by status tab (for now, just return all - can be enhanced later)
-    // Filter by filter chip (for now, just return all - can be enhanced later)
-
     return filtered;
-  }, [templates, searchQuery]);
+  }, [templates, searchQuery, activeStatusTab]);
 
   const sidebarNavItems: { id: SidebarNav; label: string }[] = [
     { id: 'template', label: 'Template Message' },
@@ -111,6 +124,16 @@ const ManagePage: React.FC = () => {
 
   const renderContent = () => {
     switch (activeSidebarNav) {
+      case 'optin':
+        return <OptinManagement />;
+      case 'liveChat':
+        return <LiveChatSettings />;
+      case 'campaign':
+        return <CampaignSettings />;
+      case 'agents':
+        return (
+          <AgentsPage onOpenAddAgentPanel={() => setIsAddAgentPanelOpen(true)} />
+        );
       case 'template':
         return (
           <TemplateMessageList
@@ -147,6 +170,8 @@ const ManagePage: React.FC = () => {
   const renderPreviewModal = () => {
     if (!previewTemplate) return null;
 
+    const previewProps = whatsAppTemplateToPreviewProps(previewTemplate);
+
     return (
       <Modal
         visible={isPreviewModalVisible}
@@ -167,59 +192,44 @@ const ManagePage: React.FC = () => {
               </TouchableOpacity>
             </View>
 
-            {/* Content */}
+            {/* Content - same preview design as CreateTemplateSidePanel */}
             <View style={styles.modalContent}>
-              <View style={styles.messagePreviewContainer}>
-                {/* Avatar and Message */}
-                <View style={styles.messageRow}>
-                  {/* Avatar */}
-                  <View style={styles.avatarContainer}>
-                    <View style={styles.avatar}>
-                      <View style={styles.avatarIcon} />
-                    </View>
-                  </View>
-
-                  {/* Message Bubble */}
-                  <View style={styles.messageBubbleContainer}>
-                    <View style={styles.messageBubble}>
-                      <Text style={styles.messageText}>{previewTemplate.message}</Text>
-                    </View>
-                    {/* External Link Button */}
-                    {previewTemplate.content.button && previewTemplate.buttonText && (
-                      <TouchableOpacity
-                        style={styles.externalLinkButton}
-                        onPress={async () => {
-                          if (previewTemplate.buttonCta) {
-                            try {
-                              const canOpen = await Linking.canOpenURL(previewTemplate.buttonCta);
-                              if (canOpen) {
-                                await Linking.openURL(previewTemplate.buttonCta);
-                              }
-                            } catch (error) {
-                              console.error('Error opening URL:', error);
-                            }
-                          }
-                        }}
-                      >
-                        <ExternalLinkIcon width={16} height={16} color="#4C9EDC" />
-                        <Text style={styles.externalLinkText}>{previewTemplate.buttonText}</Text>
-                      </TouchableOpacity>
-                    )}
+              <View style={styles.previewChatContainer}>
+                <View style={styles.previewBubbleRow}>
+                  <Image
+                    source={require('../../assets/images/avatar.png')}
+                    style={styles.previewAvatar}
+                    resizeMode="cover"
+                  />
+                  <View style={styles.previewContent}>
+                    <TemplatePreviewBubble {...previewProps} maxWidth={280} />
                   </View>
                 </View>
+              </View>
 
-                {/* Use Template Button */}
-                <View style={styles.modalActions}>
-                  <TouchableOpacity
-                    style={styles.useTemplateButton}
-                    onPress={() => {
-                      // Handle use template action
+              {/* Use Template Button */}
+              <View style={styles.modalActions}>
+                <TouchableOpacity
+                  style={[
+                    styles.useTemplateButton,
+                    previewTemplate.status === 'PENDING' && styles.useTemplateButtonDisabled,
+                  ]}
+                  disabled={previewTemplate.status === 'PENDING'}
+                  onPress={() => {
+                    if (previewTemplate.status !== 'PENDING') {
                       setIsPreviewModalVisible(false);
-                    }}
+                    }
+                  }}
+                >
+                  <Text
+                    style={[
+                      styles.useTemplateButtonText,
+                      previewTemplate.status === 'PENDING' && styles.useTemplateButtonTextDisabled,
+                    ]}
                   >
-                    <Text style={styles.useTemplateButtonText}>Use this Template</Text>
-                  </TouchableOpacity>
-                </View>
+                    Use this Template
+                  </Text>
+                </TouchableOpacity>
               </View>
             </View>
           </View>
@@ -286,9 +296,20 @@ const ManagePage: React.FC = () => {
               </TouchableOpacity>
             </View>
           )}
-          <TouchableOpacity style={styles.themeButton}>
-            <SunIconHeader width={20} height={20} color="#1C1C1C" />
-          </TouchableOpacity>
+          {(activeSidebarNav === 'optin' ||
+            activeSidebarNav === 'liveChat' ||
+            activeSidebarNav === 'campaign') && (
+            <View style={styles.headerRight}>
+              <TouchableOpacity
+                style={styles.saveSettingsButton}
+                onPress={() => {
+                  // TODO: Save optin settings
+                }}
+              >
+                <Text style={styles.saveSettingsButtonText}>Save Settings</Text>
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
 
         {/* Content */}
@@ -305,6 +326,15 @@ const ManagePage: React.FC = () => {
         onTemplateCreated={() => {
           fetchTemplatesAPI.execute();
           setIsCreateTemplatePanelOpen(false);
+        }}
+      />
+
+      {/* Add Agent Side Panel */}
+      <AddAgentSidePanel
+        isOpen={isAddAgentPanelOpen}
+        onClose={() => setIsAddAgentPanelOpen(false)}
+        onAgentAdded={() => {
+          // TODO: Refresh agents list after adding
         }}
       />
     </View>
@@ -340,7 +370,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   sidebarContent: {
     flex: 1,
@@ -361,7 +391,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '400',
     color: '#101828',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   sidebarItemTextActive: {
     fontWeight: '500',
@@ -388,7 +418,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   headerCenter: {
     flex: 1,
@@ -397,6 +427,27 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     gap: 12,
+  },
+  headerRight: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  },
+  saveSettingsButton: {
+    height: 36,
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    borderRadius: 8,
+    backgroundColor: '#155A03',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  saveSettingsButtonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#FFFFFF',
+    fontFamily: '"Albert Sans"',
   },
   searchContainer: {
     flexDirection: 'row',
@@ -412,7 +463,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     color: '#000000',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     padding: 0,
   },
   createTemplateButton: {
@@ -427,7 +478,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   themeButton: {
     padding: 0,
@@ -490,64 +541,24 @@ const styles = StyleSheet.create({
   modalContent: {
     padding: 24,
   },
-  messagePreviewContainer: {
-    gap: 24,
+  previewChatContainer: {
+    paddingVertical: 16,
   },
-  messageRow: {
+  previewBubbleRow: {
     flexDirection: 'row',
-    gap: 12,
     alignItems: 'flex-start',
+    gap: 8,
+    justifyContent: 'flex-end',
   },
-  avatarContainer: {
-    width: 36,
-    height: 36,
-  },
-  avatar: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: '#DBD8FF',
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-  },
-  avatarIcon: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#4338CA',
-  },
-  messageBubbleContainer: {
+  previewContent: {
     flex: 1,
-    gap: 4,
+    minWidth: 0,
   },
-  messageBubble: {
-    backgroundColor: '#DCE6FF',
-    borderRadius: 12,
-    padding: 12,
-    maxWidth: 330,
-  },
-  messageText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#0C111D',
-    lineHeight: 16.1,
-    fontFamily: 'Albert Sans',
-  },
-  externalLinkButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-    padding: 12,
-    borderRadius: 12,
-    backgroundColor: 'transparent',
-  },
-  externalLinkText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#4C9EDC',
-    fontFamily: 'Albert Sans',
+  previewAvatar: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#E4E7EC',
   },
   modalActions: {
     borderTopWidth: 1,
@@ -567,11 +578,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     minWidth: 168,
   },
+  useTemplateButtonDisabled: {
+    backgroundColor: '#D0D5DD',
+  },
   useTemplateButtonText: {
     fontSize: 14,
     fontWeight: '500',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
+  },
+  useTemplateButtonTextDisabled: {
+    color: '#98A2B3',
   },
 });
 

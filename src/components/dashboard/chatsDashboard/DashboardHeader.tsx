@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     lineHeight: 20,
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   centerSection: {
     flexDirection: 'row',
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '400',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     padding: 0,
   },
   themeButton: {
@@ -134,13 +134,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   balance: {
     fontSize: 16,
     fontWeight: '600',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   addButton: {
     width: 32,
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   dropdownButton: {
     width: 32,
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
   dropdownIcon: {
     fontSize: 12,
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
 });
 

@@ -1,3 +1,6 @@
+/* Load Albert Sans from Google Fonts - matches Figma design */
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
 /* Global styles to remove focus outlines on web */
 input:focus,
 textarea:focus,
@@ -27,6 +30,12 @@ html, body, #root {
   height: 100%;
   width: 100%;
   margin: 0;
+  font-family: "Albert Sans", sans-serif;
+}
+
+/* Override RN Web's default font (font: 14px System) - inline styles can't beat !important */
+#root, #root * {
+  font-family: "Albert Sans", sans-serif !important;
 }
 
 /* Expo/Web adds an extra wrapper div inside #root */

@@ -551,7 +551,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#00AA6C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   sidePanelFooter: {
     flexDirection: 'row',
@@ -629,7 +629,7 @@ const styles = StyleSheet.create({
   },
   dropdownItemText: {
     fontSize: 14,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#344054',
   },
   dropdownItemTextSelected: {
@@ -642,7 +642,7 @@ const styles = StyleSheet.create({
   },
   dropdownEmptyText: {
     fontSize: 12,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#98A2B3',
   },
 });

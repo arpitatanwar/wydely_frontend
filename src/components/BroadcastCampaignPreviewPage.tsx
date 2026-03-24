@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   scrollView: {
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 32,
   },
   badge: {
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 16,
   },
   section: {
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 34,
     marginBottom: 32,
   },
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#344054',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   required: {
     color: '#FF0004',
@@ -284,7 +284,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   messagePreviewSection: {
     gap: 12,
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   dashedDivider: {
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '500',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   testInputsRow: {
     flexDirection: 'row',
@@ -351,7 +351,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 14,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#0C111D',
     height: 44,
   },
@@ -370,12 +370,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   phoneInput: {
     flex: 1,
     fontSize: 14,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     color: '#0C111D',
   },
   sendButton: {
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   sendButtonIcon: {
     fontSize: 16,
@@ -413,19 +413,19 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#344054',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   costValue: {
     fontSize: 16,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   costValuePositive: {
     fontSize: 16,
     fontWeight: '600',
     color: '#00AA6C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   sectionFooter: {
     flexDirection: 'row',
@@ -451,7 +451,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#344054',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   launchButton: {
     backgroundColor: '#155A03',
@@ -467,7 +467,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
 });
 

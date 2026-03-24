@@ -82,8 +82,10 @@ export function useApiCall<T = any>(
           setIsSuccess(false);
           setData(null);
 
-          // Show error toast if enabled
-          if (options.showErrorToast !== false) {
+          // Show error toast only when API returned displayError (and showErrorToast is not disabled)
+          const hasDisplayError =
+            typeof response.error === 'object' && response.error?.displayError;
+          if (options.showErrorToast !== false && hasDisplayError) {
             showToast({
               type: 'error',
               title: errorMessage,
@@ -114,15 +116,7 @@ export function useApiCall<T = any>(
         setIsSuccess(false);
         setData(null);
 
-        // Show error toast if enabled
-        if (options.showErrorToast !== false) {
-          showToast({
-            type: 'error',
-            title: errorMessage,
-          });
-        }
-
-        // Call onError callback
+        // No toast in catch: toast only when API returns displayError
         if (options.onError) {
           options.onError(errorMessage);
         }

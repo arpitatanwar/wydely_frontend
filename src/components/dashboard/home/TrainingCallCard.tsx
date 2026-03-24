@@ -57,13 +57,13 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     color: '#0C111D',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   description: {
     fontSize: 14,
     fontWeight: '400',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   benefitsContainer: {
@@ -77,14 +77,14 @@ const styles = StyleSheet.create({
   bullet: {
     fontSize: 14,
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   benefitText: {
     flex: 1,
     fontSize: 14,
     fontWeight: '400',
     color: '#667085',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   button: {
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: '#FFFFFF',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
 });
 

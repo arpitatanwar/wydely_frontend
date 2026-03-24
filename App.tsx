@@ -8,6 +8,11 @@ import { AuthProvider } from './src/context/AuthContext';
 
 if (typeof window !== 'undefined') {
   require('./web-styles.css');
+  // Load Albert Sans via link tag (more reliable than CSS @import for web fonts)
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&display=swap';
+  document.head.appendChild(link);
 }
 
 export default function App() {

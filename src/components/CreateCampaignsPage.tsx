@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '600',
     color: '#1C1C1C',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
     lineHeight: 20,
   },
   scrollContent: {
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '600',
     color: '#170F49',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   cardsContainer: {
     flexDirection: 'row',
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#170F49',
     textAlign: 'center',
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
   cardDescription: {
     fontSize: 12,
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
     color: '#6F6C8F',
     textAlign: 'center',
     lineHeight: 16.8,
-    fontFamily: 'Albert Sans',
+    fontFamily: '"Albert Sans"',
   },
 });
 

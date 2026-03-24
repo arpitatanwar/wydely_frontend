@@ -11,6 +11,8 @@ import {
   LoginResponse,
   UserAccountProfile,
   TemplateOption,
+  GetAllTemplatesData,
+  SubmitTemplatePayload,
   Contact,
   Campaign,
   CreateCampaignData,
@@ -18,7 +20,8 @@ import {
   Project,
   CreateProjectData,
   CreateProjectResponse,
-  GetProjectsResponse,
+  GetProjectsApiResponse,
+  RawProjectApiResponse,
   DashboardData,
 } from '../utils/types';
 
@@ -65,20 +68,23 @@ class ApiService {
         headers,
       });
 
-      const responseData = await response?.json() || {};
+      const responseData = (await response?.json()) || {};
 
       // Handle the new API response format
       if (responseData?.success === false) {
         // Error response with displayError format
+        const displayError = responseData.error?.displayError
+          ? responseData.error.displayError
+          : undefined;
         const errorMessage =
-          responseData.error?.displayError ||
-          (typeof responseData.error === 'string'
+          typeof responseData.error === 'string'
             ? responseData.error
-            : 'Oops! Something went wrong');
+            : 'Oops! Something went wrong';
         return {
           success: false,
           error: {
-            displayError: errorMessage,
+            displayError: displayError,
+            errorMessage: errorMessage,
           },
         };
       }
@@ -257,13 +263,30 @@ class ApiService {
     }));
   }
 
-  async getAllTemplates(): Promise<ApiResponse<TemplateOption[]>> {
-    return this.makeRequest<{ templates: TemplateOption[] }>('/api/v1/get-all-templates', {
+  async getAllTemplates(): Promise<ApiResponse<GetAllTemplatesData>> {
+    return this.makeRequest<GetAllTemplatesData>('/api/v1/get-all-templates', {
       method: 'GET',
-    }).then((response) => ({
-      ...response,
-      data: response.data?.templates || [],
-    }));
+    });
+  }
+
+  async submitTemplate(
+    payload: Omit<SubmitTemplatePayload, 'wydelyBusinessId'>
+  ): Promise<ApiResponse<unknown>> {
+    const authData = await getValidAuthData();
+    if (!authData?.wydelyBusinessId) {
+      return {
+        success: false,
+        error: { errorMessage: 'Not authenticated' },
+      };
+    }
+    const body: SubmitTemplatePayload = {
+      ...payload,
+      wydelyBusinessId: authData.wydelyBusinessId,
+    };
+    return this.makeRequest<unknown>('/api/v1/submit-template', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    });
   }
 
   async createTemplate(template: Omit<TemplateOption, 'id'>): Promise<ApiResponse<TemplateOption>> {
@@ -321,35 +344,7 @@ class ApiService {
 
   // Projects API
   async getProjects(): Promise<ApiResponse<Project[]>> {
-    // Import the raw API response type
-    type RawProjectApiResponse = {
-      id: number;
-      type: string;
-      projectId: string;
-      name: string;
-      businessId: string;
-      planActivatedOn: number;
-      status: string;
-      sandbox: boolean;
-      activePlan: string;
-      createdAtTimestamp: number;
-      updatedAtTimestamp: number;
-      planRenewalOn: number | null;
-      scheduledSubscriptionChanges: unknown | null;
-      waNumber: string;
-      waMessagingTier: string;
-      billingCurrency: string;
-      timezone: string;
-      subscriptionStartedOn: number | null;
-      isWhatsappVerified: boolean;
-      dailyTemplateLimit: number;
-      wabaAppStatus: string | null;
-      error: string | null;
-      userEmail: string;
-      createdAt: string;
-    };
-
-    return this.makeRequest<RawProjectApiResponse[]>('/api/v1/project/list', {
+    return this.makeRequest<GetProjectsApiResponse>('/api/v1/project/list', {
       method: 'GET',
     }).then((response) => {
       if (!response.success || !response.data) {
@@ -504,6 +499,157 @@ class ApiService {
     }>(`/api/v1/credits/banner${queryParam}`, {
       method: 'GET',
     });
+  }
+
+  // Upload file via multipart form data
+  async uploadFile(formData: FormData): Promise<
+    ApiResponse<{
+      publicUrl: string;
+      status: string;
+    }>
+  > {
+    try {
+      const authData = await getValidAuthData();
+      if (!authData) {
+        return { success: false, error: { errorMessage: 'Not authenticated' } };
+      }
+
+      const headers: Record<string, string> = {
+        Accept: 'application/json',
+        Authorization: `Bearer ${authData.accessToken}`,
+        ...getDeviceHeaders(),
+      };
+      // Do NOT set Content-Type - fetch will set multipart/form-data with boundary
+
+      const response = await fetch(`${this.baseUrl}/api/upload`, {
+        method: 'POST',
+        headers,
+        body: formData,
+      });
+
+      const responseData = (await response?.json()) || {};
+
+      if (responseData?.success === false) {
+        const displayError = responseData.error?.displayError ?? undefined;
+        const errorMessage =
+          typeof responseData.error === 'string'
+            ? responseData.error
+            : responseData.error?.displayError ?? 'Upload failed';
+        return {
+          success: false,
+          error: { displayError: displayError ?? errorMessage, errorMessage },
+        };
+      }
+
+      return {
+        success: true,
+        data: responseData.data,
+      };
+    } catch (error) {
+      console.error('Upload failed:', error);
+      return {
+        success: false,
+        error: {
+          displayError: error instanceof Error ? error.message : 'Upload failed',
+        },
+      };
+    }
+  }
+
+  /**
+   * Parse publicUrl to extract tenantId, uploadId, objectKey.
+   * Expects path like /tenantId/uploadId/filename or similar.
+   */
+  private parseMediaUrl(publicUrl: string): { tenantId: string; uploadId: string; objectKey: string } | null {
+    try {
+      const pathname = new URL(publicUrl).pathname.replace(/^\/+/, '');
+      const parts = pathname.split('/');
+      if (parts.length >= 3) {
+        return {
+          tenantId: parts[0],
+          uploadId: parts[1],
+          objectKey: pathname,
+        };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Delete media via DELETE /api/delete/media.
+   * Body: { tenantId, uploadId, objectKey }.
+   * When backend returns "Media not found!", still returns success so the UI can remove the item.
+   */
+  async deleteMedia(publicUrl: string): Promise<
+    ApiResponse<string>
+  > {
+    try {
+      const authData = await getValidAuthData();
+      if (!authData) {
+        return { success: false, error: { errorMessage: 'Not authenticated' } };
+      }
+
+      const parsed = this.parseMediaUrl(publicUrl);
+      if (!parsed) {
+        return {
+          success: false,
+          error: { displayError: 'Invalid media URL format' },
+        };
+      }
+
+      const body = {
+        tenantId: parsed.tenantId,
+        uploadId: parsed.uploadId,
+        objectKey: parsed.objectKey,
+      };
+
+      const response = await fetch(`${this.baseUrl}/api/delete/media`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          Authorization: `Bearer ${authData.accessToken}`,
+          ...getDeviceHeaders(),
+        },
+        body: JSON.stringify(body),
+      });
+
+      const responseData = (await response?.json()) || {};
+
+      if (responseData?.success === false) {
+        const displayError = responseData.error?.displayError ?? undefined;
+        // "Media not found!" — treat as success so UI still removes the item
+        if (displayError === 'Media not found!') {
+          return {
+            success: true,
+            data: 'Media deleted successfully',
+          };
+        }
+        const errorMessage =
+          typeof responseData.error === 'string'
+            ? responseData.error
+            : responseData.error?.displayError ?? 'Delete failed';
+        return {
+          success: false,
+          error: { displayError: displayError ?? errorMessage, errorMessage },
+        };
+      }
+
+      return {
+        success: true,
+        data: responseData.data ?? 'Media deleted successfully',
+      };
+    } catch (error) {
+      console.error('Delete media failed:', error);
+      return {
+        success: false,
+        error: {
+          displayError: error instanceof Error ? error.message : 'Delete failed',
+        },
+      };
+    }
   }
 }
 
